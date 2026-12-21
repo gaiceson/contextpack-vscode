@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-21T03:55:42.612Z",
+  "bundle": {
+    "path": "dist/extension.js",
+    "bytes": 73267,
+    "requires": [
+      "node:https",
+      "node:path",
+      "vscode"
+    ],
+    "unminified": true,
+    "hasBanner": true
+  },
+  "results": [
+    {
+      "name": "bundle only requires vscode + node builtins",
+      "pass": true
+    },
+    {
+      "name": "bundle is readable (unminified) and carries the policy banner",
+      "pass": true
+    },
+    {
+      "name": "activate registers 13 commands and shows the Free status bar",
+      "pass": true
+    },
+    {
+      "name": "Free: folder copy bundles both TS files with tree, fences and token header",
+      "pass": true
+    },
+    {
+      "name": "Free: info toast and status bar badge updated",
+      "pass": true
+    },
+    {
+      "name": "Free: workspace copy skips dist/, *.log, .gitignore, binaries, .env (ignored?) — collects sources",
+      "pass": true
+    },
+    {
+      "name": "Free: .env copy is NOT masked and triggers the potential-secret warning",
+      "pass": true
+    },
+    {
+      "name": "Free: 16-file selection opens the limit modal and copies nothing if dismissed",
+      "pass": true
+    },
+    {
+      "name": "Free: choosing 'Copy first 15 (Free)' bundles exactly 15 files",
+      "pass": true
+    },
+    {
+      "name": "Pro: activation restores the verified license",
+      "pass": true
+    },
+    {
+      "name": "Pro: Claude XML + Refactor wrapper + .env masking",
+      "pass": true
+    },
+    {
+      "name": "Pro: 16 files copy with no limit modal",
+      "pass": true
+    },
+    {
+      "name": "Pro: JSON output parses with files, tokens and stats",
+      "pass": true
+    }
+  ],
+  "result": "PASS",
+  "passed": 13,
+  "total": 13
+}

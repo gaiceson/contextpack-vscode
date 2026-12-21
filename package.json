@@ -1,0 +1,243 @@
+{
+  "name": "contextpack",
+  "displayName": "ContextPack — AI Code Context & Token Bundler",
+  "description": "Bundle files & folders into AI-ready context (file tree + code blocks + estimated Claude/GPT tokens) with one click. Free core; optional Pro adds secret masking, XML/JSON output, presets and prompt wrappers via a Gumroad license.",
+  "version": "1.0.0",
+  "publisher": "ohtoson",
+  "author": {
+    "name": "Ohtoson"
+  },
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "context",
+    "claude",
+    "gpt",
+    "cursor",
+    "windsurf",
+    "token",
+    "tokens",
+    "token counter",
+    "prompt",
+    "code review",
+    "copy",
+    "bundle",
+    "llm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gaiceson/contextpack-vscode.git"
+  },
+  "homepage": "https://gaiceson.gumroad.com/l/contextpack-pro",
+  "bugs": {
+    "url": "https://github.com/gaiceson/contextpack-vscode/issues"
+  },
+  "pricing": "Free",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "contextpack.copyContext",
+        "title": "Copy Context",
+        "category": "ContextPack",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "contextpack.copyActiveFile",
+        "title": "Copy Active File Context",
+        "category": "ContextPack",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "contextpack.copyWorkspace",
+        "title": "Copy Workspace Context",
+        "category": "ContextPack",
+        "icon": "$(folder-library)"
+      },
+      {
+        "command": "contextpack.showMenu",
+        "title": "Open Menu",
+        "category": "ContextPack",
+        "icon": "$(package)"
+      },
+      {
+        "command": "contextpack.activateLicense",
+        "title": "Activate Pro License…",
+        "category": "ContextPack",
+        "icon": "$(key)"
+      },
+      {
+        "command": "contextpack.verifyLicense",
+        "title": "Verify License Now",
+        "category": "ContextPack"
+      },
+      {
+        "command": "contextpack.removeLicense",
+        "title": "Remove License Key",
+        "category": "ContextPack"
+      },
+      {
+        "command": "contextpack.selectOutputFormat",
+        "title": "Select Output Format (Pro)",
+        "category": "ContextPack"
+      },
+      {
+        "command": "contextpack.selectPromptWrapper",
+        "title": "Select Prompt Wrapper (Pro)",
+        "category": "ContextPack"
+      },
+      {
+        "command": "contextpack.savePreset",
+        "title": "Save Current Settings as Preset (Pro)",
+        "category": "ContextPack"
+      },
+      {
+        "command": "contextpack.applyPreset",
+        "title": "Apply Preset (Pro)",
+        "category": "ContextPack"
+      },
+      {
+        "command": "contextpack.deletePreset",
+        "title": "Delete Preset (Pro)",
+        "category": "ContextPack"
+      },
+      {
+        "command": "contextpack.openUpgrade",
+        "title": "Get Pro ($19 Lifetime)…",
+        "category": "ContextPack",
+        "icon": "$(rocket)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "contextpack.copyContext",
+          "group": "contextpack@1",
+          "when": "!explorerResourceIsRoot"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "contextpack.copyActiveFile",
+          "group": "contextpack@1",
+          "when": "resourceScheme == file"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "contextpack.copyContext",
+          "when": "explorerViewletVisible || resourceScheme == file"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ContextPack",
+      "properties": {
+        "contextpack.outputFormat": {
+          "type": "string",
+          "enum": [
+            "markdown",
+            "claude-xml",
+            "json"
+          ],
+          "enumDescriptions": [
+            "Basic Markdown bundle with file tree and fenced code blocks (Free).",
+            "Claude-style <file path=\"...\"> XML bundle (Pro).",
+            "Structured JSON bundle with per-file token counts (Pro)."
+          ],
+          "default": "markdown",
+          "markdownDescription": "Output format for `ContextPack: Copy Context`. `claude-xml` and `json` are **Pro** features; the Free tier always outputs Markdown."
+        },
+        "contextpack.promptWrapper": {
+          "type": "string",
+          "enum": [
+            "none",
+            "code-review",
+            "bug-hunt",
+            "refactor"
+          ],
+          "enumDescriptions": [
+            "No prompt wrapper — just the code context.",
+            "Prepend a senior code-reviewer prompt.",
+            "Prepend a bug-hunting / root-cause prompt.",
+            "Prepend a refactoring prompt."
+          ],
+          "default": "none",
+          "markdownDescription": "Prepend a one-click prompt wrapper to the copied bundle (**Pro**)."
+        },
+        "contextpack.includeFileTree": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include an ASCII file tree of the bundled files."
+        },
+        "contextpack.maskSecrets": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "**Pro** — automatically replace API keys, tokens and `.env` values with `[REDACTED]` before copying. The Free tier never modifies file contents (secrets are not masked)."
+        },
+        "contextpack.respectGitignore": {
+          "type": "boolean",
+          "default": true,
+          "description": "Skip files matched by the workspace root .gitignore when collecting folders."
+        },
+        "contextpack.maxFileSizeKB": {
+          "type": "number",
+          "default": 256,
+          "minimum": 1,
+          "maximum": 5120,
+          "description": "Skip files larger than this size (KB) when bundling."
+        },
+        "contextpack.excludePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra gitignore-style patterns to exclude from bundles (for example \"**/*.snap\", \"docs/**\")."
+        },
+        "contextpack.tokenModel": {
+          "type": "string",
+          "enum": [
+            "both",
+            "claude",
+            "gpt"
+          ],
+          "default": "both",
+          "description": "Which estimated token count to show in the status bar and summary header."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/run-tests.mjs",
+    "smoke": "node scripts/smoke-built-extension.cjs",
+    "package": "npx @vscode/vsce package --no-dependencies",
+    "compile": "npm run typecheck && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
