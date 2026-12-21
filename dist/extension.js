@@ -48,7 +48,7 @@ var https = __toESM(require("node:https"));
 
 // src/config.ts
 var PRODUCT_NAME = "ContextPack";
-var PRODUCT_VERSION = "1.0.0";
+var PRODUCT_VERSION = "1.0.3";
 var AUTHOR_URL = "https://github.com/gaiceson";
 var FREE_MAX_FILES = 15;
 var GUMROAD_PRODUCT_PERMALINK = "contextpack-pro";

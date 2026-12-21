@@ -11,7 +11,7 @@ describe("manifest — package.json", () => {
     expect(pkg.name).toBe("contextpack");
     expect(pkg.displayName).toContain("ContextPack");
     expect(pkg.publisher).toBe("ohtoson");
-    expect(pkg.version).toBe("1.0.0");
+    expect(pkg.version).toBe("1.0.3");
     expect(pkg.license).toBe("MIT");
     expect(pkg.pricing).toBe("Free");
     expect(pkg.icon).toBe("assets/icon.png");
@@ -23,10 +23,12 @@ describe("manifest — package.json", () => {
     expect(pkg.main).toBe("./dist/extension.js");
   });
 
-  it("points to the public GitHub repository and Gumroad homepage", () => {
+  it("points to the public GitHub repository and lists the Pro checkout page in the README", () => {
     expect(pkg.repository.url).toBe("https://github.com/gaiceson/contextpack-vscode.git");
-    expect(pkg.homepage).toBe(GUMROAD_PRODUCT_URL);
+    expect(pkg.homepage).toBe("https://github.com/gaiceson/contextpack-vscode");
     expect(pkg.bugs.url).toContain("github.com/gaiceson/contextpack-vscode");
+    const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+    expect(readme).toContain(GUMROAD_PRODUCT_URL);
   });
 
   it("has no runtime dependencies (zero supply-chain surface)", () => {

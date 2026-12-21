@@ -1,8 +1,8 @@
 {
   "name": "contextpack",
   "displayName": "ContextPack — AI Code Context & Token Bundler",
-  "description": "Bundle files & folders into AI-ready context (file tree + code blocks + estimated Claude/GPT tokens) with one click. Free core; optional Pro adds secret masking, XML/JSON output, presets and prompt wrappers via a Gumroad license.",
-  "version": "1.0.0",
+  "description": "Right-click files or folders to copy an AI-ready context bundle: file tree, code blocks and estimated Claude/GPT token counts. Optional Pro unlocks secret masking, XML/JSON output, presets and prompt wrappers.",
+  "version": "1.0.3",
   "publisher": "ohtoson",
   "author": {
     "name": "Ohtoson"
@@ -23,24 +23,15 @@
   "keywords": [
     "ai",
     "context",
-    "claude",
-    "gpt",
-    "cursor",
-    "windsurf",
-    "token",
-    "tokens",
     "token counter",
     "prompt",
-    "code review",
-    "copy",
-    "bundle",
-    "llm"
+    "copy"
   ],
   "repository": {
     "type": "git",
     "url": "https://github.com/gaiceson/contextpack-vscode.git"
   },
-  "homepage": "https://gaiceson.gumroad.com/l/contextpack-pro",
+  "homepage": "https://github.com/gaiceson/contextpack-vscode",
   "bugs": {
     "url": "https://github.com/gaiceson/contextpack-vscode/issues"
   },

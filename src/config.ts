@@ -5,7 +5,7 @@
 
 export const EXTENSION_ID = "ohtoson.contextpack";
 export const PRODUCT_NAME = "ContextPack";
-export const PRODUCT_VERSION = "1.0.0";
+export const PRODUCT_VERSION = "1.0.3";
 export const AUTHOR = "Ohtoson";
 export const AUTHOR_URL = "https://github.com/gaiceson";
 

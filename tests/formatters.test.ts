@@ -125,7 +125,7 @@ describe("formatters — Claude XML", () => {
     });
     const out = formatClaudeXml(input);
     expect(out).toContain("<prompt>\nFix &lt;bugs&gt; &amp; issues\n</prompt>");
-    expect(out).toContain('<context_pack version="1.0.0" files="1" estimated_tokens_claude="120" estimated_tokens_gpt="110">');
+    expect(out).toContain('<context_pack version="1.0.3" files="1" estimated_tokens_claude="120" estimated_tokens_gpt="110">');
     expect(out).toContain("<file_tree>\n├── README.md");
     expect(out).toContain('<file path="src/we&quot;ird.ts" language="typescript" tokens="12">');
     expect(out).toContain("if (a &lt; b &amp;&amp; c &gt; d) { return 'x'; }");
@@ -151,7 +151,7 @@ describe("formatters — JSON", () => {
     const out = formatJson(sampleInput({ format: "json" }));
     const parsed = JSON.parse(out);
     expect(parsed.generator).toBe("ContextPack");
-    expect(parsed.version).toBe("1.0.0");
+    expect(parsed.version).toBe("1.0.3");
     expect(parsed.files).toHaveLength(2);
     expect(parsed.files[0]).toMatchObject({
       path: "src/a.ts",

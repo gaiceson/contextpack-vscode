@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.3 — 2026-12-21
+
+- Rebuilt the bundle so the embedded version constant matches the package version (1.0.3). No functional changes.
+
+## 1.0.2 — 2026-12-21
+
+- Marketplace listing polish: display name "ContextPack — AI Code Context & Token Bundler", refreshed description and keywords.
+- No functional changes from 1.0.0 (same bundled `dist/extension.js`).
+
+## 1.0.1 — 2026-12-21
+
+- Full README (Free vs Pro features & pricing, network use, privacy) published on the Marketplace listing.
+- No functional changes from 1.0.0.
+
 ## 1.0.0 — 2026-12-21
 
 First public release.

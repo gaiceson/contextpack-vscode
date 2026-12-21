@@ -15,7 +15,7 @@ Created in the Gumroad account `gaiceson@gmail.com` (profile `마이더스손`).
 | Status | **Published** (2026-12-21 12:47 KST) |
 | Cover | `store-assets/contextpack-pro-cover-1280x720.png` uploaded as the product cover |
 | Thumbnail | `store-assets/contextpack-pro-thumbnail-600x600.png` uploaded |
-| Included files | `store-assets/ContextPack-Pro-Quickstart.pdf` (5.8 KB) and `contextpack-1.0.0.vsix` (40.0 KB) uploaded to Content |
+| Included files | `store-assets/ContextPack-Pro-Quickstart.pdf` (5.8 KB) and `contextpack-1.0.3.vsix` (39.5 KB) uploaded to Content |
 | Evidence screenshot | `evidence/gumroad-product-page-2026-12-21.png` (public page: $19, 2 files PDF + VSIX) |
 
 ## Verification wiring in the extension (`src/config.ts`, `src/core/license.ts`)
